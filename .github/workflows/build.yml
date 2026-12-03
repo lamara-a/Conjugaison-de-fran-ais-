@@ -38,7 +38,17 @@ jobs:
       - name: Compiler l'APK
         run: |
           set -o pipefail
-          buildozer android debug 2>&1 | tee build.log | tail -n 60
+          buildozer android debug 2>&1 | tee build.log | tail -n 5
+
+      - name: Afficher l'erreur
+        if: failure()
+        run: |
+          n=$(grep -n "Command failed" build.log | head -1 | cut -d: -f1)
+          if [ -n "$n" ]; then
+            sed -n "$((n>70 ? n-70 : 1)),$((n+3))p" build.log
+          else
+            tail -n 80 build.log
+          fi
 
       - name: Publier l'APK
         uses: actions/upload-artifact@v4
