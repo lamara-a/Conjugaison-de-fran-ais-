@@ -12,7 +12,7 @@ requirements = hostpython3==3.11.5,python3==3.11.5,kivy==2.3.0
 orientation = portrait
 fullscreen = 0
 
-android.api = 33
+android.api = 34
 android.minapi = 21
 android.ndk = 25b
 android.archs = arm64-v8a
